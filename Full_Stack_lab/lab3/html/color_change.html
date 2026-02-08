@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CSS Combinators Demo</title>
+
+  <style>
+    body {
+      font-family: Arial;
+    }
+
+    .container > p {
+      color: red;
+      font-weight: bold;
+    }
+
+    h2 + p {
+      color: blue;
+      font-size: 18px;
+    }
+
+    h3 ~ p {
+      color: green;
+      font-style: italic;
+    }
+
+    .box > span + p {
+      background-color: yellow;
+    }
+
+    .box > span ~ p {
+      border-left: 4px solid purple;
+      padding-left: 8px;
+    }
+
+    button {
+      padding: 6px 12px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>CSS Combinators Full Demo</h1>
+
+  <hr>
+
+  <div class="container">
+    <p>Direct child paragraph (RED)</p>
+
+    <div>
+      <p>Nested paragraph (NOT red)</p>
+    </div>
+  </div>
+
+  <hr>
+
+  <h2>Adjacent Sibling (+)</h2>
+  <p>This paragraph is immediately after h2 (BLUE)</p>
+  <p>This paragraph is not affected</p>
+
+  <hr>
+
+  <h3>General Sibling (~)</h3>
+  <p>First sibling (GREEN)</p>
+  <p>Second sibling (GREEN)</p>
+  <p>Third sibling (GREEN)</p>
+
+  <hr>
+
+  <div class="box">
+    <span>Reference element (SPAN)</span>
+    <p>Selected by + (YELLOW)</p>
+    <p>Selected by ~ (PURPLE BORDER)</p>
+    <p>Selected by ~ (PURPLE BORDER)</p>
+  </div>
+
+  <hr>
+
+  <button onclick="changeMe(this)">Click me (JS this)</button>
+
+  <script>
+    function changeMe(btn) {
+      btn.style.backgroundColor = "black";
+      btn.style.color = "white";
+      btn.textContent = "I was clicked";
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,56 @@
+<html>
+<head>
+    <link href="../css/style.css" rel="stylesheet">
+    <style>
+        div {
+            text-align: center;
+            padding-bottom: 50px;
+            font-size: larger ;
+        }
+    </style>
+<head>
+<body>
+    
+    <h1 style="text-align: center;">Hex Codes</h1>
+    <div><input type="text" id="row" value="3" placeholder="Enter no of rows">
+    <input type="text" id="col" value="3" placeholder="Enter no of cols">
+    <input type="button" onclick="play()" value="play">
+    </div>
+    <table id = "table">
+    </table>
+<body>
+</html>
+
+<script>
+function play() { var table = document.getElementById("table");
+
+var nr = parseInt(document.getElementById("row").value);
+var nc = parseInt(document.getElementById("col").value);
+for ( var r = 0; r < nr; r++) {
+    var tr = document.createElement("tr");
+
+    for (var c = 0; c < nc; c++) {
+        var td = document.createElement("td");
+        td.innerText = getColor();
+        tr.appendChild(td);
+    }
+
+    table.appendChild(tr);
+}
+
+var td_list = document.querySelectorAll("td");
+for(i in td_list) {
+    td_list[i].onmouseover = function (){this.style.color = this.innerText};
+    td_list[i].onmouseout  = function (){this.style.color = "beige"};
+}
+}
+function getColor() {
+        var cc = "#";
+        var l = "0123456789abcdef";
+
+        for(var i=0;i<6;i++) {
+            cc += l[Math.floor(Math.random()*15)];
+        }
+        return cc;
+    }
+</script>

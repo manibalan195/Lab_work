@@ -1,0 +1,36 @@
+<html>
+<head>
+    <link href="../css/style.css" rel="stylesheet">
+</head>
+<body>
+    <ul class="menu_container">
+        <li>Menu</li>
+        <li class="menu_button">Home
+            <ul class="menu_content">
+                <li><a href="hex_code.html" target="content">Hex Code</a></li>
+                <li><a href="drop_down_menu.html" target="content">Drop Down Menu</a></li>
+                <li><a href="check_popup.html" target="content">Popup Check</a></li>
+                <li><a href="puzzle.html" target="content">Puzzle</a></li>
+                <li><a href="slide_show.html" target="content">Slide Show</a></li>
+            </ul>
+        </li>
+        <li><a href="hex_code.html" target="content">Hex Code</a></li>
+        <li><a href="drop_down_menu.html">Drop Down Menu</a></li>
+        <li><a href="check_popup.html" target="content">Popup check</a></li>
+        <li><a href="puzzle.html" target="content">Puzzle</a></li>
+        <li><a href="slide_show.html" target="content">Slide Show</a></li>
+        <li><a href="drag_and_drop.html" target="content">Drag and Drop</a></li>
+        <li><a href="form_validation.html" target="content">Form Validation</a></li>
+    </ul>
+    <h1 class="title">Exercise 3 : JavaScript</h1>
+    <hr>
+</body>
+</html>
+
+<script>
+    var menu = document.querySelector(".menu_button");
+    menu.onclick = function(){
+        var d = document.querySelector(".menu_content") ;
+        d.style.display = d.style.display === "block" ? "none" : "block";
+    }
+</script>

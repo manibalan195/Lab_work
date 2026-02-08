@@ -1,0 +1,39 @@
+<html>
+    <head>
+        <title>JavaScript</title>
+        <link href="../css/style.css" rel="stylesheet">
+        <style>
+            #popup_button {
+                text-align: center;
+                font-size: 40px;
+                padding : 40px;
+                cursor: pointer;
+                background-color: rgb(0, 0, 0);
+                margin: 50px 600px;
+                border-radius: 30px;
+            }
+            #popup_status {
+                text-align: center;
+                font-size: 30px;
+                padding : 40px;
+                margin: 50px 600px;
+            }
+        </style>
+    </head>
+    <body>
+        <h1 class="title">Check Popup is Allowed</h1>
+        <div id="popup_button">Open Popup</div>
+        <div id="popup_status"></div>
+    </body>
+</html>
+
+<script>
+    var b = document.getElementById("popup_button");
+    var t = document.getElementById("popup_status");
+    b.onclick = function(){
+        var p = window.open("","_blank", "width=200,height=200");
+        if(p) t.innerText = "Popup is allowed";
+        else t.innerText = "popup is not allowed";
+        
+    }
+</script>

@@ -1,0 +1,91 @@
+<html>
+    <head>
+        <title>JavaScript</title>
+        <link href="../css/style.css" rel="stylesheet">
+        <style>
+            td {
+                background-color: rgb(91, 99, 99);
+                width: 70px;
+                height: 70px;
+            }
+        </style>
+    </head>
+    <body>
+        <h1 class="title">Puzzle</h1>
+        <table id="table">
+        </table>
+    </body>
+</html>
+
+<script>
+var table = document.getElementById("table");
+var count = 1;
+
+for (var r = 0; r < 4; r++) {
+    var tr = document.createElement("tr");
+
+    for (var c = 0; c < 4; c++) {
+        var td = document.createElement("td");
+
+        if (count <= 15) {
+            td.innerText = count;
+        } else {
+            td.innerText = "";
+        }
+
+        td.onclick = function(){move(this);}
+        tr.appendChild(td);
+        count++;
+    }
+
+    table.appendChild(tr);
+}
+
+var tds = document.getElementsByTagName("td");
+
+for (var i = 0; i < 100; i++) {
+    var a = Math.floor(Math.random() * 16);
+    var b = Math.floor(Math.random() * 16);
+
+    var temp = tds[a].innerText;
+    tds[a].innerText = tds[b].innerText;
+    tds[b].innerText = temp;
+}
+var empty;
+
+for (var i = 0; i < tds.length; i++) {
+    if (tds[i].innerText == "") {
+        empty = tds[i];
+        empty.style.backgroundColor = "white";
+    }
+}
+
+function move(cell) {
+    var tds = document.getElementsByTagName("td");
+    var empty;
+
+    for (var i = 0; i < tds.length; i++) {
+        if (tds[i].innerText == "") {
+            empty = tds[i];
+            empty.style.backgroundColor = "white";
+        }
+    }
+
+    var r1 = cell.parentNode.rowIndex;
+    var c1 = cell.cellIndex;
+
+    var r2 = empty.parentNode.rowIndex;
+    var c2 = empty.cellIndex;
+
+    var dist = Math.abs(r1 - r2) + Math.abs(c1 - c2);
+
+    if (dist == 1) {
+        var temp = cell.innerText;
+        cell.innerText = empty.innerText;
+        cell.style.backgroundColor = "white";
+        empty.innerText = temp;
+        empty.style.backgroundColor = "rgb(91, 99, 99)";
+
+    }
+}
+</script>

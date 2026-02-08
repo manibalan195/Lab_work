@@ -1,0 +1,120 @@
+<html>
+    <head>
+        <title>
+            Register-page
+        </title>
+    </head>
+    <body>
+
+        <form method="get" name="stud_info">
+
+            <table align="center">
+
+                <thead> 
+                    <caption><h1>Student Registeration Form</h1><hr/></caption>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Name</td>
+                        <td>:</td>
+                        <td><input type="text" name="sname"> 
+                    </tr>
+                    <tr>
+                        <td>Admission No</td>
+                        <td>:</td>
+                        <td><input type="text" name="adno" > 
+                    </tr>
+                    <tr>
+                        <td>Password</td>
+                        <td>:</td>
+                        <td><input type="password" name="pass" > 
+                    </tr>
+                    <tr>
+                        <td>Confrim Password</td>
+                        <td>:</td>
+                        <td><input type="password" name="cpass" >
+                    </tr>
+                    <tr>
+                        <td>Date of Birth</td>
+                        <td>:</td>
+                        <td><input type="date" name="dob" > 
+                    </tr>
+                    <tr>
+                        <td>Age</td>
+                        <td>:</td>
+                        <td><input type="number" name="age" min="17" max="40"> 
+                    </tr>
+                    <tr>
+                        <td>Phone No</td>
+                        <td>:</td>
+                        <td><input type="tel" name="phone_no" > 
+                    </tr>
+                    <tr>
+                        <td>Address</td>
+                        <td>:</td>
+                        <td><textarea name="Address">Enter your home address</textarea> </td>
+                    </tr>
+                    <tr>
+                        <td>Gender</td>
+                        <td>:</td>
+                        <td><input type="radio" name="gender" value="male" >Male
+                            <input type="radio" name="gender" value="female" >Female
+                            <input type="radio" name="gender" value="ot" >OT</td>
+                    </tr>
+					<tr>
+                        <td>Photo</td>
+                        <td>:</td>
+                        <td><input type="file" name="photo"> 
+                    </tr>
+					<tr>
+                        <td>Colour</td>
+                        <td>:</td>
+                        <td><input type="color" name="color"> 
+                    </tr>
+                    <tr >
+                        <td>Select Course</td>
+                        <td>:</td>
+                        <td>
+                        <select name="course">
+                            <option value=" " selected>--select one course--</option>
+                            <option value="cse">CSE</option>
+                            <option value="cse">IT</option>
+                            <option value="cse">AI&DS</option>
+                            <option value="cse">ECE</option>
+                            <option value="cse">EEE</option>
+                            <option value="cse">MECH</option>
+                            <option value="cse">Civil</option>
+                            <option value="cse">BME</option>
+                        </select>
+                        </td>
+                    </tr>
+                    <tr> 
+                        <td>Select language you Known</td>
+                        <td>:</td>
+                        <td><input type="checkbox" name="lan" value="tamil" >Tamil
+                            <input type="checkbox" name="lan" value="english" >English
+                            <input type="checkbox" name="lan" value="Hindi" >Hindi</td>
+                    </tr>
+                    <tr> 
+                        <td>Give your ratting </td>
+                        <td>:</td>
+                        <td><input type="range" name="ratting" min="1" max="5">
+                    </tr>
+                </tbody>
+				
+            </table>
+            <hr/>
+            <table align="center">
+                <thead> 
+                    <tr>
+                        <th><input type="button" name="Button" value="Button" ></th> 
+                        <th><input type="submit" name="submit" value="Submit" ></th> 
+                        <th><input type="reset" name="reset" value="Reset" ></th> 
+                    </tr>
+                </thead>
+            </table>
+        </form>
+        
+    </body>
+</html>

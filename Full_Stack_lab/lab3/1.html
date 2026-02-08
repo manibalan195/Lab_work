@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Exercise 3 – JavaScript & DOM</title>
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#0f172a;
+    color:#e5e7eb;
+}
+h1,h2{color:#38bdf8}
+.section{
+    background:#020617;
+    margin:20px;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 0 15px #0ea5e9;
+}
+table{
+    border-collapse:collapse;
+}
+td{
+    border:1px solid #64748b;
+    padding:10px;
+    cursor:pointer;
+}
+button{
+    background:#0ea5e9;
+    border:none;
+    padding:8px 15px;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+    border-radius:6px;
+}
+input{
+    padding:8px;
+    width:250px;
+    margin:5px 0;
+}
+.error{color:#f87171}
+.list-item{
+    padding:10px;
+    margin:5px;
+    background:#1e293b;
+    cursor:move;
+}
+.puzzle td{
+    width:60px;
+    height:60px;
+    text-align:center;
+    font-size:20px;
+    background:#1e293b;
+}
+</style>
+</head>
+
+<body>
+
+<h1 style="text-align:center">Exercise 3 – JavaScript & DOM</h1>
+
+<!-- 1. HEX COLOR TABLE -->
+<div class="section">
+<h2>1. Hex Color Table</h2>
+<table>
+<tr>
+<td onmouseover="color(this,'#ff0000')" onmouseout="reset(this)">#FF0000</td>
+<td onmouseover="color(this,'#00ff00')" onmouseout="reset(this)">#00FF00</td>
+<td onmouseover="color(this,'#0000ff')" onmouseout="reset(this)">#0000FF</td>
+</tr>
+</table>
+</div>
+
+<!-- 2. DROPDOWN -->
+<div class="section">
+<h2>2. Dropdown Menu</h2>
+<select>
+<option>Web</option>
+<option>AI</option>
+<option>ML</option>
+<option>IoT</option>
+</select>
+</div>
+
+<!-- 3. POPUP DETECTION -->
+<div class="section">
+<h2>3. Popup Detection</h2>
+<button onclick="checkPopup()">Open Popup</button>
+<p id="popupMsg"></p>
+</div>
+
+<!-- 4. 15 PUZZLE -->
+<div class="section">
+<h2>4. 15 Puzzle Game</h2>
+<table class="puzzle" id="puzzle"></table>
+</div>
+
+<!-- 5. SLIDESHOW -->
+<div class="section">
+<h2>5. Image Slideshow</h2>
+<img id="slide" src="https://picsum.photos/300/200?1">
+<br><br>
+<button onclick="prev()">Prev</button>
+<button onclick="next()">Next</button>
+</div>
+
+<!-- 6. DRAG & DROP -->
+<div class="section">
+<h2>6. Drag & Drop List</h2>
+<div draggable="true" class="list-item">HTML</div>
+<div draggable="true" class="list-item">CSS</div>
+<div draggable="true" class="list-item">JavaScript</div>
+</div>
+
+<!-- 7. FORM VALIDATION -->
+<div class="section">
+<h2>7. Form Validation</h2>
+<form onsubmit="return validate()">
+<input id="user" placeholder="Username"><br>
+<input id="email" placeholder="Email"><br>
+<input id="pass" type="password" placeholder="Password"><br>
+<input id="cpass" type="password" placeholder="Confirm Password"><br>
+<p class="error" id="err"></p>
+<button type="submit">Submit</button>
+</form>
+</div>
+
+<script>
+function color(td,c){td.style.background=c}
+function reset(td){td.style.background=""}
+
+function checkPopup(){
+let p=window.open("","_blank","width=200,height=200")
+document.getElementById("popupMsg").innerText=p?"Popup Allowed":"Popup Blocked"
+}
+
+let nums=[...Array(15).keys()].map(i=>i+1).concat("")
+nums.sort(()=>Math.random()-0.5)
+let puzzle=document.getElementById("puzzle")
+for(let i=0;i<16;i++){
+    let td=document.createElement("td")
+    td.innerText=nums[i]
+    td.onclick=()=>move(i)
+    puzzle.appendChild(td)
+    if((i+1)%4==0)puzzle.appendChild(document.createElement("tr"))
+}
+function move(i){
+    let tds=puzzle.getElementsByTagName("td")
+    let empty=[...tds].findIndex(t=>t.innerText=="")
+    if([i-1,i+1,i-4,i+4].includes(empty)){
+        [tds[i].innerText,tds[empty].innerText]=[tds[empty].innerText,tds[i].innerText]
+    }
+}
+
+let idx=1
+function next(){idx++;slide.src=`https://picsum.photos/300/200?${idx}`}
+function prev(){idx--;slide.src=`https://picsum.photos/300/200?${idx}`}
+
+let drag
+document.querySelectorAll(".list-item").forEach(i=>{
+i.ondragstart=e=>drag=i
+i.ondragover=e=>e.preventDefault()
+i.ondrop=e=>{e.target.before(drag)}
+})
+
+function validate(){
+let u=user.value,e=email.value,p=pass.value,c=cpass.value
+if(u.length<6)return err.innerText="Username too short",false
+if(!e.includes("@"))return err.innerText="Invalid email",false
+if(!/(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&])/.test(p))
+return err.innerText="Weak password",false
+if(p!=c)return err.innerText="Password mismatch",false
+alert("Form Submitted")
+return true
+}
+</script>
+
+</body>
+</html>

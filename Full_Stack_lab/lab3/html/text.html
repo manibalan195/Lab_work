@@ -1,0 +1,34 @@
+<html>
+    <head>
+        <title>JavaScript</title>
+    </head>
+    <body>
+        <input type="text" id="ta" value="">
+        <h3>Typed Characters : <div id="tc"> 0 </div></h3>
+        <h3>Remaining Characters : <div id="rc">10</div></h3>
+    </body>
+
+</html>
+
+<script>
+    var ta = document.getElementById("ta");
+
+    ta.oninput = function() {
+        var data = ta.value;
+        var n = ta.value.length;
+        var tc = document.getElementById("tc");
+        var rc = document.getElementById("rc");
+
+        if(n > 10) {
+            var d = "";
+            for(var i=0;i<10;i++) {
+                d += data[i];
+            }
+            ta.value = d;
+        }
+
+        tc.innerText = ta.value.length;
+        rc.innerText = (10-ta.value.length);
+    }
+
+</script>

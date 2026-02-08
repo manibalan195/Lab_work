@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <title>Drag and Drop</title>
+    <style>
+        .title {
+            color: beige;
+            text-shadow: 0 0 10px;
+            text-align: center;
+        }
+        body {
+            background-color: rgb(29, 28, 28);
+            color: aliceblue;
+            font-size: 20px;
+        }
+        ul {
+            margin-left: 650px;
+            margin-top: 30px;
+            display: block;
+            width: 200px;
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            padding: 10px;
+            margin: 5px;
+            background: #050505;
+            cursor: move;
+        }
+    </style>
+</head>
+
+<body>
+    <h2 class="title">Rate your food</h2>
+
+    <ul id="list">
+        <li draggable="true">Chicken 65 🍗</li>
+        <li draggable="true">Chicken Grill 🐔🔥</li>
+        <li draggable="true">Tandoori 🍋</li>
+        <li draggable="true">Lolypop 🍭</li>
+        <li draggable="true">Chicken Rice 🍗🍚</li>
+    </ul>
+
+</body>
+</html>
+
+<script>
+    var di = null;
+    var items = document.querySelectorAll("li");
+
+    for (var i = 0; i < items.length; i++) {
+        items[i].ondragstart = function () {
+            di = this;
+        };
+
+        items[i].ondragover = function (e) {
+            e.preventDefault();
+        };
+
+        items[i].ondrop = function () {
+            var temp = this.innerHTML;
+            this.innerHTML = di.innerHTML;
+            di.innerHTML = temp;
+        };
+    }
+</script>

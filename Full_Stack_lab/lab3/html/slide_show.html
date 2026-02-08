@@ -1,0 +1,55 @@
+<html>
+    <head>
+        <title>JavaScript</title>
+        <link href="../css/style.css" rel="stylesheet">
+        <style>
+            img {
+                border: 5px solid blue;
+                padding: 10px;
+                width: 300px;
+                height: 300px;
+                margin-left: 550px;
+                border-radius: 20px;
+            }
+            .pre {
+                position: absolute;
+                top : 150px;
+                left: 450px;
+                font-size: 40px;
+                background-color: bisque;
+                color: black;
+                padding: 20px;
+                border-radius: 20px;
+                cursor: pointer;
+            }
+            .next {
+                position: absolute;
+                top : 150px;
+                left: 930px;
+                font-size: 40px;
+                background-color: bisque;
+                color: black;
+                padding: 20px;
+                border-radius: 20px;
+                cursor: pointer;
+            }
+        </style>
+    </head>
+    <body>
+        <img id="img" src="../imgs/5.jpeg" alt="img not allowed">
+        <div class="pre" onclick="pre()">&lt;</div>
+        <div class="next" onclick="next()">&gt;</div>
+    </body>
+</html>
+
+<script>
+    var i = 5;
+    function next(){
+        if(i<8) i++;
+        document.getElementById("img").src = "../imgs/"+i+".jpeg";
+    }
+    function pre(){
+        if(i>1) i--;
+        document.getElementById("img").src = "../imgs/"+i+".jpeg";
+    }
+</script>

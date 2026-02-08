@@ -1,0 +1,66 @@
+<html>
+    <head>
+        <title>JavaScript</title>
+        <link href="../css/style.css" rel="stylesheet">
+        <style>
+            #img2 {
+                position: absolute;
+                top : 150px;
+                left: 600px;
+                border: 5px solid blue;
+                padding: 10px;
+                width: 300px;
+                height: 300px;
+                margin-left: 550px;
+                border-radius: 20px;
+            }
+            img {
+                width: 300px;
+                height: 300px;
+            }
+            #img1 {
+                position: absolute;
+                top : 150px;
+                left: 300px;
+                font-size: 40px;
+                background-color: bisque;
+                color: black;
+                padding: 20px;
+                border-radius: 20px;
+                cursor: pointer;
+            }
+            #img3 {
+                position: absolute;
+                top : 150px;
+                left: 930px;
+                font-size: 40px;
+                background-color: bisque;
+                color: black;
+                padding: 20px;
+                border-radius: 20px;
+                cursor: pointer;
+            }
+        </style>
+    </head>
+    <body>
+        <img id="img2" src="../imgs/5.jpeg" alt="img not allowed">
+        <img id="img1" src="../imgs/4.jpeg" alt="End" onclick="pre()">
+        <img id="img3" src="../imgs/6.jpeg" alt="End" onclick="next()">
+    </body>
+</html>
+
+<script>
+    var i = 5;
+    function next(){
+        if(i<8) i++;
+        document.getElementById("img").src = "../imgs/"+i+".jpeg";
+        document.getElementById("img1").src = "../imgs/"+i-1+".jpeg";
+        document.getElementById("img2").src = "../imgs/"+i+1+".jpeg";
+    }
+    function pre(){
+        if(i>1) i--;
+        document.getElementById("img").src = "../imgs/"+i+".jpeg";
+        document.getElementById("img").src = "../imgs/"+i+".jpeg";
+        document.getElementById("img").src = "../imgs/"+i+".jpeg";
+    }
+</script>

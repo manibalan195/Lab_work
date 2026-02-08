@@ -1,0 +1,95 @@
+<html>
+<head>
+    <link href="../css/styles.css" rel="stylesheet">
+    <style>
+        .form-box {
+            width: 1000px;
+            height:39   0px;
+            background: #333;
+            padding: 20px;
+            margin: 40px auto;
+            border: 5px solid #00f2ff;
+            border-radius: 10px;
+        }
+
+        input, select {
+            width: 300px;
+            padding: 8px;
+            margin: 4px 0 15px;
+            border-radius: 10px;
+            border: 2px solid #00f2ff;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #333;
+            color: #00f2ff;
+            padding: 10px;
+            margin-top: 30px;
+            margin-left: 140px;
+            border: 2px solid #00f2ff;
+            width:30%;
+            cursor: pointer;
+            border-radius: 20px;
+        }
+
+        .btn:hover {
+            background-color: #00f2ff;
+            color: #000;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="form-box">
+    <h2 class="title">Registration Form</h2>
+
+    <form>
+        <table align="center">
+            <tr>
+                <td><label>Full Name:</label></td>
+                <td><input type="text" name="name" required></td>
+                <td><label>Email:</label></td>
+                <td><input type="email" name="email" required></td>
+            </tr>
+
+            <tr>
+                <td><label>Mobile Number:</label></td>
+                <td><input type="tel" name="mobile" required></td>
+
+                <td><label>College Name:</label></td>
+                <td><input type="text" name="college" required></td>
+            </tr>
+
+            <tr>
+                <td><label>Department:</label></td>
+                <td><input type="text" name="dept>" required></td>
+
+                <td><label>Date of Participation:</label></td>
+                <td><input type="date" required></td>
+            </tr>
+
+            <tr>
+                <td><label>Gender:</label></td>
+                <td>
+                    <input style="width: 100px;" type="radio" value="M" name="gender">M
+                    <input style="width: 100px;" type="radio" value="F" name="gender">F
+                </td>
+                <td ><label>Event Preference:</label></td>
+                <td ><select required>
+                    <option value="">-- Select one Event --</option>
+                    <option>Hackathon</option>
+                    <option>Paper presentation</option>
+                    <option>Quiz</option>
+                    <option>Problem Solving</option>
+                </select></td>
+            </tr>
+    </table>
+
+        <button class="btn" type="submit"><strong>Register</strong></button>
+        <button class="btn" type="reset"><strong>Reset</strong></button>
+    </form>
+</div>
+
+<body>
+</html>

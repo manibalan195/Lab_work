@@ -1,0 +1,55 @@
+<html>
+    <head>
+        <style>
+            div {
+                position:relative;
+                top: 90px;
+                background-color: red;
+                width: 20px;
+                height: 100px;
+                display: inline-block;
+            }
+        </style>
+    </head>
+    <body>
+   <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    </body>
+</html>
+
+<script>
+    var div_list = document.querySelectorAll("div");
+
+    document.body.onload(setInterval(change,500));
+
+    function change() {
+        for(var i=1;i<div_list.length;i++) {
+            div_list[i].style.height = getHeight();
+            div_list[i].style.backgroundColor = getColor();
+        }
+    }
+
+    function getHeight(){
+        return Math.floor(Math.random()*400)+"px";
+    }
+
+    function getColor() {
+        var cc = "#";
+        var l = "0123456789abcdef";
+
+        for(var i=0;i<6;i++) {
+            cc += l[Math.floor(Math.random()*15)];
+        }
+        return cc;
+    }
+
+</script>

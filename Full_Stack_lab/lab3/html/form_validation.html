@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link href="../css/style.css" rel="stylesheet">
+    <title>Form Validation</title>
+    <style>
+        input {
+            margin-bottom: 5px;
+        }
+        div {
+            color: red;
+            font-size: 14px;
+        }
+       
+    </style>
+</head>
+
+<body>
+
+<h2 class="title">User Registration</h2>
+
+<form onsubmit="return validate()">
+    <table  >
+        <tr>
+            <td>Username :</td>
+            <td><input type="text" id="name"></td>
+            <td><div id="uErr"></div></td>
+        </tr>
+
+        <tr>
+            <td>Email :</td>
+            <td><input type="text" id="email"></td>
+            <td><div id="eErr"></div></td>
+        </tr>
+
+        <tr>
+            <td>Password :</td>
+            <td><input type="password" id="pass"></td>
+            <td><div id="pErr"></div></td>
+        </tr>
+
+        <tr>
+            <td>Confirm Password :</td>
+            <td><input type="password" id="cpass"></td>
+            <td><div id="cErr"></div></td>
+        </tr>
+
+        <tr>
+            <td colspan="3" align="center">
+                <input type="submit" value="Register">
+            </td>
+        </tr>
+
+    </table>
+</form>
+
+
+<script>
+function validate() {
+    var u = document.getElementById("name").value;
+    var e = document.getElementById("email").value;
+    var p = document.getElementById("pass").value;
+    var cp = document.getElementById("cpass").value;
+
+    var valid = true;
+
+    var userPattern = /^[A-Za-z0-9]{6,}$/;
+    var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    var passPattern = /^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}$/;
+
+    if (!userPattern.test(u)) {
+        document.getElementById("uErr").innerText =
+            "name must be at least 6 characters";
+        valid = false;
+    }
+
+    if (!emailPattern.test(e)) {
+        document.getElementById("eErr").innerText =
+            "Enter a valid email address";
+        valid = false;
+    }
+
+    if (!passPattern.test(p)) {
+        document.getElementById("pErr").innerText =
+            "pass must be strong";
+        valid = false;
+    }
+
+    if (p != cp) {
+        document.getElementById("cErr").innerText =
+            "passs do not match";
+        valid = false;
+    }
+
+    return valid;
+}
+</script>
+
+</body>
+</html>
